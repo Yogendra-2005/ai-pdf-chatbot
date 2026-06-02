@@ -1,0 +1,35 @@
+# Python
+
+venv/
+**pycache**/
+*.pyc
+
+# Environment variables
+
+.env
+*.env
+
+# Uploads & Vector DB
+
+uploads/
+vector_store/
+backend/uploads/
+backend/vector_store/
+
+# Node
+
+node_modules/
+
+# Build
+
+dist/
+build/
+
+# Logs
+
+*.log
+
+# Editor
+
+.vscode/
+.idea/
