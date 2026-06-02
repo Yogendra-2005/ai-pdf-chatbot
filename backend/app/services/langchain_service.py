@@ -1,7 +1,7 @@
 import os
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings import FakeEmbeddings
 from langchain_community.vectorstores import Chroma
 
 # Setup Paths
@@ -9,7 +9,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 VECTOR_STORE_DIR = os.path.join(BASE_DIR, "vector_store")
 
 # Initialize HuggingFace embeddings
-embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+embeddings = FakeEmbeddings(size=384)
 
 def process_and_store_pdf(file_path: str):
     """
