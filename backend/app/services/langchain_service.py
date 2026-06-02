@@ -4,38 +4,47 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import FakeEmbeddings
 from langchain_community.vectorstores import Chroma
 
-# Setup Paths
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-VECTOR_STORE_DIR = os.path.join(BASE_DIR, "vector_store")
-
-# Initialize HuggingFace embeddings
+# Initialize embeddings
 embeddings = FakeEmbeddings(size=384)
 
 def process_and_store_pdf(file_path: str):
     """
-    Extracts text from a PDF, chunks it, and stores embeddings in ChromaDB.
+    Extracts text from PDF, chunks it, and stores embeddings temporarily.
     """
-    # 1. Extract text from PDF
+
+    # Load PDF
     loader = PyPDFLoader(file_path)
     documents = loader.load()
 
+    # Remove empty pages
+    documents = [doc for doc in documents if doc.page_content.strip()]
+
+    # Check if PDF contains readable text
+    if not documents:
+        raise ValueError("No readable text found in PDF.")
+
     filename = os.path.basename(file_path)
+
     for doc in documents:
         doc.metadata["filename"] = filename
 
-    # 2. Chunk the text
+    # Split into chunks
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=1000,
         chunk_overlap=200,
         length_function=len,
     )
+
     chunks = text_splitter.split_documents(documents)
 
-    # 3. Store in Vector Database (Chroma)
+    # Check chunks
+    if not chunks:
+        raise ValueError("No readable text chunks generated.")
+
+    # Temporary in-memory vector store
     vectorstore = Chroma.from_documents(
         documents=chunks,
         embedding=embeddings,
-        persist_directory=VECTOR_STORE_DIR,
     )
 
     return {
@@ -44,13 +53,16 @@ def process_and_store_pdf(file_path: str):
     }
 
 def get_retriever(document_filter: str = "All Documents"):
-    """Returns the ChromaDB retriever with optional document filtering."""
+    """
+    Returns retriever.
+    """
+
     vectorstore = Chroma(
-        persist_directory=VECTOR_STORE_DIR,
         embedding_function=embeddings,
     )
 
     search_kwargs = {"k": 4}
+
     if document_filter and document_filter != "All Documents":
         search_kwargs["filter"] = {"filename": document_filter}
 
