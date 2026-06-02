@@ -39,7 +39,9 @@ def process_and_store_pdf(file_path: str):
 
     # Check chunks
     if not chunks:
-        raise ValueError("No readable text chunks generated.")
+        raise ValueError(
+    "This PDF appears to be scanned/image-based. Please upload a text-selectable PDF."
+)
 
     # Temporary in-memory vector store
     vectorstore = Chroma.from_documents(

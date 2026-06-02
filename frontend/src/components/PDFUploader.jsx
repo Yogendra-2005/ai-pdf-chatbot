@@ -80,7 +80,9 @@ export default function PDFUploader({ onUploadSuccess }) {
         onDrop={handleDrop}
       >
         <UploadCloud className="mx-auto h-12 w-12 text-slate-400 mb-4" />
-        <p className="text-slate-600 mb-2">Drag and drop your PDF here, or</p>
+        <p className="text-xs text-slate-500 mb-4">
+          Only text-based PDFs are supported. Scanned/image PDFs may not work.
+          </p>
         <label className="cursor-pointer bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg inline-block transition-colors shadow-sm hover:shadow">
           Browse Files
           <input type="file" className="hidden" accept=".pdf" onChange={handleFileChange} />
