@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Send, Bot, User, Loader2, Mic, MicOff, Volume2 } from 'lucide-react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
+const API_URL = import.meta.env.VITE_BACKEND_URL;
 
 export default function ChatInterface({ refreshTrigger }) {
   const [messages, setMessages] = useState([]);
@@ -15,7 +16,7 @@ export default function ChatInterface({ refreshTrigger }) {
   useEffect(() => {
     const fetchDocs = async () => {
       try {
-        const res = await axios.get('http://localhost:8000/api/pdf/list');
+        const res = await axios.get(`${API_URL}/api/pdf/list`);
         setDocuments(res.data.documents);
       } catch (error) {
         console.error("Failed to fetch documents", error);
@@ -42,7 +43,7 @@ export default function ChatInterface({ refreshTrigger }) {
     setIsLoading(true);
     
     try {
-      const response = await axios.post('http://localhost:8000/api/chat/', {
+      const response = await axios.post(`${API_URL}/api/chat/`, {
         query: userMessage.text,
         document: selectedDocument
       });

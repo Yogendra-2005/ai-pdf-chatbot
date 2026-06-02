@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { UploadCloud, File as FileIcon, CheckCircle, AlertCircle } from 'lucide-react';
 import axios from 'axios';
+const API_URL = import.meta.env.VITE_BACKEND_URL;
+
 
 export default function PDFUploader({ onUploadSuccess }) {
   const [file, setFile] = useState(null);
@@ -51,7 +53,7 @@ export default function PDFUploader({ onUploadSuccess }) {
     formData.append('file', file);
     
     try {
-      const response = await axios.post('http://localhost:8000/api/pdf/upload', formData, {
+      const response = await axios.post(`${API_URL}/api/pdf/upload`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setStatus('success');

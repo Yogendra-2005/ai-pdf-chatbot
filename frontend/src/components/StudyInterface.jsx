@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Book, Layers, Loader2 } from 'lucide-react';
+const API_URL = import.meta.env.VITE_BACKEND_URL;
 
 export default function StudyInterface({ refreshTrigger }) {
   const [documents, setDocuments] = useState([]);
@@ -13,7 +14,7 @@ export default function StudyInterface({ refreshTrigger }) {
   useEffect(() => {
     const fetchDocs = async () => {
       try {
-        const res = await axios.get('http://localhost:8000/api/pdf/list');
+        const res = await axios.get(`${API_URL}/api/pdf/list`);
         setDocuments(res.data.documents);
       } catch (error) { console.error(error); }
     };
@@ -24,11 +25,11 @@ export default function StudyInterface({ refreshTrigger }) {
     setIsLoading(true);
     try {
       if (type === 'notes') {
-        const res = await axios.post('http://localhost:8000/api/study/notes', { document: selectedDocument });
+        const res = await axios.post(`${API_URL}/api/study/notes`, { document: selectedDocument });
         setNotes(res.data.notes);
         setActiveView('notes');
       } else {
-        const res = await axios.post('http://localhost:8000/api/study/flashcards', { document: selectedDocument });
+        const res = await axios.post(`${API_URL}/api/study/flashcards`, { document: selectedDocument });
         setFlashcards(res.data.flashcards);
         setActiveView('flashcards');
       }

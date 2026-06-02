@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { CheckCircle2, XCircle, BrainCircuit, Loader2 } from 'lucide-react';
 
+const API_URL = import.meta.env.VITE_BACKEND_URL;
+
 export default function QuizInterface({ refreshTrigger }) {
   const [documents, setDocuments] = useState([]);
   const [selectedDocument, setSelectedDocument] = useState('All Documents');
@@ -13,7 +15,7 @@ export default function QuizInterface({ refreshTrigger }) {
   useEffect(() => {
     const fetchDocs = async () => {
       try {
-        const res = await axios.get('http://localhost:8000/api/pdf/list');
+        const res = await axios.get(`${API_URL}/api/pdf/list`);
         setDocuments(res.data.documents);
       } catch (error) { console.error(error); }
     };
@@ -26,8 +28,7 @@ export default function QuizInterface({ refreshTrigger }) {
     setAnswers({});
     setIsSubmitted(false);
     try {
-      const res = await axios.post('http://localhost:8000/api/study/quiz', { document: selectedDocument });
-      setQuiz(res.data.quiz);
+      const res = await axios.post(`${API_URL}/api/study/quiz`, { document: selectedDocument });      setQuiz(res.data.quiz);
     } catch (e) {
       console.error(e);
       alert("Error generating quiz.");

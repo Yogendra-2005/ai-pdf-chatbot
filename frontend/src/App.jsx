@@ -5,6 +5,7 @@ import ChatInterface from './components/ChatInterface';
 import StudyInterface from './components/StudyInterface';
 import QuizInterface from './components/QuizInterface';
 import { BookOpen, MessageSquare, Book, BrainCircuit, X, Key, Info, Code, Check, AlertTriangle } from 'lucide-react';
+const API_URL = import.meta.env.VITE_BACKEND_URL;
 
 function App() {
   const [hasUploaded, setHasUploaded] = useState(false);
@@ -31,7 +32,7 @@ function App() {
   // Fetch settings on load and when Settings modal opens
   const fetchSettings = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/api/settings');
+      const response = await axios.get(`${API_URL}/api/settings`);
       setIsApiKeySet(response.data.groq_api_key_set);
       setSavedApiKey(response.data.groq_api_key);
     } catch (error) {
@@ -52,7 +53,7 @@ function App() {
     }
 
     try {
-      const response = await axios.post('http://localhost:8000/api/settings', {
+      const response = await axios.post(`${API_URL}/api/settings`, {
         groq_api_key: apiKey.trim()
       });
       if (response.data.status === 'success') {
