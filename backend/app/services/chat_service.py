@@ -24,7 +24,7 @@ def get_llm():
         raise ValueError(
             "Groq API Key is not set. Click Settings and paste your free key from console.groq.com"
         )
-    return ChatGroq(model="llama-3.1-8b-instant", groq_api_key=api_key, temperature=0)
+    return ChatGroq(model="openai/gpt-oss-20b", groq_api_key=api_key, temperature=0)
 
 
 def generate_answer(query: str, document_filter: str = "All Documents"):
